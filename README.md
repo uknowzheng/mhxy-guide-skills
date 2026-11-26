@@ -29,14 +29,43 @@ mhxy-guide-qa/
 
 ## 安装
 
-目录名必须是 `mhxy-guide-qa`（与 `SKILL.md` frontmatter 中的 `name` 一致），而不是仓库名。直接克隆到对应 Agent 的 skills 目录：
+### 方式一：npx skills（推荐）
+
+用 [skills CLI](https://github.com/vercel-labs/skills) 安装，它会自动识别本机装了哪些 Agent（Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode 等），并装到对应的 skills 目录：
+
+```bash
+# 装到当前项目（交互选择 Agent）
+npx skills add uknowzheng/mhxy-guide-skills
+
+# 装到用户目录，所有项目可用
+npx skills add uknowzheng/mhxy-guide-skills -g
+
+# 指定 Agent、跳过确认
+npx skills add uknowzheng/mhxy-guide-skills -g -a claude-code -y
+
+# 只看仓库里有哪些 skill，不安装
+npx skills add uknowzheng/mhxy-guide-skills --list
+```
+
+没装 Node 时可以用 Bun：把 `npx` 换成 `bunx`。更新和卸载：
+
+```bash
+npx skills update mhxy-guide-qa
+npx skills remove mhxy-guide-qa
+```
+
+### 方式二：git clone
+
+skills CLI 不支持的 Agent（如 omp），直接克隆到它的 skills 目录。目录名必须是 `mhxy-guide-qa`（与 `SKILL.md` frontmatter 中的 `name` 一致），不能用仓库名：
 
 ```bash
 # omp（用户级）
-git clone git@github.com:uknowzheng/mhxy-guide-skills.git ~/.omp/agent/skills/mhxy-guide-qa
+git clone https://github.com/uknowzheng/mhxy-guide-skills.git ~/.omp/agent/skills/mhxy-guide-qa
 # Claude Code（用户级）
-git clone git@github.com:uknowzheng/mhxy-guide-skills.git ~/.claude/skills/mhxy-guide-qa
+git clone https://github.com/uknowzheng/mhxy-guide-skills.git ~/.claude/skills/mhxy-guide-qa
 ```
+
+更新时在该目录里执行 `git pull`。
 
 各 Agent 的 skills 目录位置：
 
@@ -44,13 +73,15 @@ git clone git@github.com:uknowzheng/mhxy-guide-skills.git ~/.claude/skills/mhxy-
 |---|---|---|
 | omp | `~/.omp/agent/skills/mhxy-guide-qa/` | `<项目>/.omp/skills/mhxy-guide-qa/` |
 | Claude Code | `~/.claude/skills/mhxy-guide-qa/` | `<项目>/.claude/skills/mhxy-guide-qa/` |
+| Codex 等通用目录 | `~/.agents/skills/mhxy-guide-qa/` | `<项目>/.agents/skills/mhxy-guide-qa/` |
 
 其他支持 `SKILL.md` 规范的 Agent 按各自的 skills 目录放置即可。`SKILL.md` 里的路径都相对于 skill 目录，换位置不用改。
 
-omp 中可以这样检查：
+### 检查是否装好
 
 ```bash
-omp skill list | grep mhxy          # 能列出 mhxy-guide-qa 就说明已发现
+npx skills list -g                  # skills CLI 安装的
+omp skill list | grep mhxy          # omp：能列出 mhxy-guide-qa 就说明已发现
 ```
 
 ## 使用
